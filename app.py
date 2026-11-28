@@ -24,6 +24,12 @@ def save_tasks(tasks):
 def index():
     return render_template("index.html", tasks=load_tasks())
 
+@app.route("/add", methods=["POST"])
+def add():
+    tasks = load_tasks()
+    tasks.append({"title": request.form["title"], "done": False})
+    save_tasks(tasks)
+    return redirect("/")
 
 if __name__ == "__main__":
     app.run(debug=True)
