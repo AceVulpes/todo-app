@@ -1,0 +1,33 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>To-Do List</title>
+  <style>
+    body { font-family: sans-serif; max-width: 500px; margin: 40px auto; }
+    li { margin: 8px 0; }
+    .done { text-decoration: line-through; color: gray; }
+    form { display: inline; }
+  </style>
+</head>
+<body>
+  <h1>To-Do List</h1>
+
+  <form action="/add" method="post">
+    <input name="title" placeholder="New task">
+    <button>Add</button>
+  </form>
+
+  <ul>
+    {% for task in tasks %}
+      <li>
+        <span class="{{ 'done' if task.done }}">{{ task.title }}</span>
+        <form action="/done/{{ loop.index0 }}" method="post"><button>Done</button></form>
+        <form action="/delete/{{ loop.index0 }}" method="post"><button>Delete</button></form>
+      </li>
+    {% else %}
+      <li>No tasks yet.</li>
+    {% endfor %}
+  </ul>
+</body>
+</html>
