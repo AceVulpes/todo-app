@@ -40,5 +40,12 @@ def delete(i):
     save_tasks(tasks)
     return redirect("/")
 
+@app.route("/done/<int:i>", methods=["POST"])
+def done(i):
+    tasks = load_tasks()
+    tasks[i]["done"] = True
+    save_tasks(tasks)
+    return redirect("/")
+
 if __name__ == "__main__":
     app.run(debug=True)
