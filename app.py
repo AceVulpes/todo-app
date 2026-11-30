@@ -31,5 +31,12 @@ def add():
     save_tasks(tasks)
     return redirect("/")
 
+@app.route("/delete/<int:i>", methods=["POST"])
+def delete(i):
+    tasks = load_tasks()
+    tasks.pop(i)
+    save_tasks(tasks)
+    return redirect("/")
+
 if __name__ == "__main__":
     app.run(debug=True)
