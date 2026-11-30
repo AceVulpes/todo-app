@@ -26,9 +26,11 @@ def index():
 
 @app.route("/add", methods=["POST"])
 def add():
-    tasks = load_tasks()
-    tasks.append({"title": request.form["title"], "done": False})
-    save_tasks(tasks)
+    title = request.form["title"].strip()
+    if title:
+        tasks = load_tasks()
+        tasks.append({"title": title, "done": False})
+        save_tasks(tasks)
     return redirect("/")
 
 @app.route("/delete/<int:i>", methods=["POST"])
