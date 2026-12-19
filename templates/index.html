@@ -18,12 +18,17 @@
     <button>Add</button>
   </form>
 
+  <form action="/" method="get">
+    <input name="q" value="{{ q }}" placeholder="Search">
+    <button>Search</button>
+  </form>
+
   <ul>
     {% for task in tasks %}
       <li>
         <span class="{{ 'done' if task.done }}">{{ task.title }}</span>
-        <form action="/done/{{ loop.index0 }}" method="post"><button>Done</button></form>
-        <form action="/delete/{{ loop.index0 }}" method="post"><button>Delete</button></form>
+        <form action="/done/{{ task.id }}" method="post"><button>Done</button></form>
+        <form action="/delete/{{ task.id }}" method="post"><button>Delete</button></form>
       </li>
     {% else %}
       <li>No tasks yet.</li>
