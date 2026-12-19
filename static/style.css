@@ -1,0 +1,157 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  background: linear-gradient(135deg, #6a8dff, #a06bff);
+  color: #222;
+  padding: 40px 16px;
+}
+
+.card {
+  max-width: 600px;
+  margin: 0 auto;
+  background: white;
+  border-radius: 16px;
+  padding: 28px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+h1 {
+  margin: 0 0 4px;
+  color: #4a4aff;
+}
+
+.left {
+  margin: 0 0 12px;
+  color: #777;
+}
+
+.bar {
+  height: 8px;
+  background: #eee;
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+
+.bar div {
+  height: 100%;
+  background: #4caf50;
+  transition: width 0.3s;
+}
+
+form {
+  display: inline;
+}
+
+.row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.row input[name="title"],
+.row input[name="q"] {
+  flex: 1;
+}
+
+input,
+select {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 15px;
+}
+
+input:focus,
+select:focus {
+  outline: none;
+  border-color: #6a8dff;
+}
+
+button {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 8px;
+  background: #6a8dff;
+  color: white;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #4a6cf0;
+}
+
+a {
+  color: #6a8dff;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+  margin: 20px 0;
+}
+
+li {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 12px;
+  margin-bottom: 8px;
+  background: #f7f7fb;
+  border-radius: 10px;
+}
+
+li:hover {
+  background: #eef0ff;
+}
+
+li span {
+  flex: 1;
+}
+
+li button {
+  padding: 6px 10px;
+  font-size: 13px;
+}
+
+li input {
+  padding: 6px;
+  font-size: 13px;
+}
+
+form[action^="/done"] button {
+  background: #4caf50;
+}
+
+form[action^="/undo"] button {
+  background: #999;
+}
+
+form[action^="/delete"] button,
+form[action="/clear"] button {
+  background: #e57373;
+}
+
+.done {
+  text-decoration: line-through;
+  color: #aaa;
+}
+
+.empty {
+  justify-content: center;
+  color: #999;
+  background: none;
+}
+
+@media (max-width: 500px) {
+  .row {
+    flex-wrap: wrap;
+  }
+}

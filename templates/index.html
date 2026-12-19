@@ -2,24 +2,22 @@
 <html>
 <head>
   <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>To-Do List</title>
-  <style>
-    body { font-family: sans-serif; max-width: 500px; margin: 40px auto; }
-    li { margin: 8px 0; }
-    .done { text-decoration: line-through; color: gray; }
-    form { display: inline; }
-  </style>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
+<div class="card">
   <h1>To-Do List</h1>
-  <p>{{ left }} tasks left</p>
+  <p class="left">{{ left }} tasks left</p>
+  <div class="bar"><div style="width: {{ ((total - left) / total * 100) | round if total else 0 }}%"></div></div>
 
-  <form action="/add" method="post">
+  <form action="/add" method="post" class="row">
     <input name="title" placeholder="New task">
     <button>Add</button>
   </form>
 
-  <form action="/" method="get">
+  <form action="/" method="get" class="row">
     <input name="q" value="{{ q }}" placeholder="Search">
     <button>Search</button>
   </form>
@@ -32,8 +30,9 @@
         <form action="/delete/{{ task.id }}" method="post"><button>Delete</button></form>
       </li>
     {% else %}
-      <li>No tasks yet.</li>
+      <li class="empty">No tasks yet.</li>
     {% endfor %}
   </ul>
+</div>
 </body>
 </html>
