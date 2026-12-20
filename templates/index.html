@@ -1,61 +1,40 @@
 <!doctype html>
 <html>
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>TaskBoard</title>
-    <link
-      href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap"
-      rel="stylesheet"
-    />
-    <link
-      rel="stylesheet"
-      href="{{ url_for('static', filename='style.css') }}"
-    />
-  </head>
-  <body>
-    <header class="top">
-      <div class="brand">Task<span>Board</span></div>
-    </header>
+<head>
+  <meta charset="utf-8">
+  <title>To-Do List</title>
+  <style>
+    body { font-family: sans-serif; max-width: 500px; margin: 40px auto; }
+    li { margin: 8px 0; }
+    .done { text-decoration: line-through; color: gray; }
+    form { display: inline; }
+  </style>
+</head>
+<body>
+  <h1>To-Do List</h1>
+  <p>{{ left }} tasks left</p>
 
-    <main class="page">
-      <p class="left">{{ left }} tasks left</p>
-      <div class="bar"><div style="width: {{ percent }}%"></div></div>
+  <form action="/add" method="post">
+    <input name="title" placeholder="New task">
+    <button>Add</button>
+  </form>
 
-      <div class="cols">
-        <section class="panel">
-          <h2>My Tasks</h2>
+  <form action="/" method="get">
+    <input name="q" value="{{ q }}" placeholder="Search">
+    <button>Search</button>
+  </form>
 
-          <form action="/add" method="post" class="row">
-            <input name="title" placeholder="New task" class="wide" />
-            <button>Add</button>
-          </form>
-
-          <form action="/" method="get" class="row">
-            <input name="q" value="{{ q }}" placeholder="Search" class="wide" />
-            <button>Search</button>
-          </form>
-
-          <ul>
-            {% for task in tasks %}
-            <li>
-              <span class="{{ 'done' if task.done }}">{{ task.title }}</span>
-              <form action="/done/{{ task.id }}" method="post">
-                <button class="green">Done</button>
-              </form>
-              <form action="/delete/{{ task.id }}" method="post">
-                <button class="red">Delete</button>
-              </form>
-            </li>
-            {% else %}
-            <li class="empty">No tasks yet.</li>
-            {% endfor %}
-          </ul>
-          <form action="/clear" method="post">
-            <button class="red">Clear done</button>
-          </form>
-        </section>
-      </div>
-    </main>
-  </body>
+  <ul>
+    {% for task in tasks %}
+      <li>
+        <span class="{{ 'done' if task.done }}">{{ task.title }}</span>
+        <form action="/done/{{ task.id }}" method="post"><button>Done</button></form>
+        <form action="/delete/{{ task.id }}" method="post"><button>Delete</button></form>
+      </li>
+    {% else %}
+      <li>No tasks yet.</li>
+    {% endfor %}
+  </ul>
+  <form action="/clear" method="post"><button class="red">Clear done</button></form>
+</body>
 </html>
