@@ -1,0 +1,12 @@
+repo: https://github.com/AceVulpes/todo-app
+live site: https://kareemtarek.pythonanywhere.com
+board (backlog): https://github.com/users/AceVulpes/projects/1
+
+SRS: https://github.com/AceVulpes/todo-app/blob/main/docs/SRS.md
+diagrams (UML + architecture): https://github.com/AceVulpes/todo-app/blob/main/docs/diagrams.md
+scrum notes + milestones: https://github.com/AceVulpes/todo-app/blob/main/docs/scrum.md
+readme: https://github.com/AceVulpes/todo-app/blob/main/README.md
+
+tests: the test_*.py files, run with: python -m pytest
+CI/CD: https://github.com/AceVulpes/todo-app/blob/main/.github/workflows/ci.yml
+CI runs: https://github.com/AceVulpes/todo-app/actions
