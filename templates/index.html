@@ -31,6 +31,31 @@
 
   <div class="cols">
     <section class="panel">
+      <div class="month">
+        <a href="/?month={{ cal.prev_month.strftime('%Y-%m') }}">&larr; {{ cal.prev_month.strftime("%B") }}</a>
+        <b>{{ cal.first.strftime("%B %Y") }}</b>
+        <a href="/?month={{ cal.next_month.strftime('%Y-%m') }}">{{ cal.next_month.strftime("%B") }} &rarr;</a>
+      </div>
+      <table class="cal">
+        <tr><th>Sun</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th></tr>
+        {% for week in cal.weeks %}
+          <tr>
+            {% for day in week %}
+              <td class="{{ 'other' if day.month != cal.first.month }} {{ 'today' if day == cal.today }}">
+                <div class="num">{{ day.day }}</div>
+                {% for t in cal.by_day.get(day.isoformat(), []) %}
+                  <div class="ev {{ 'done' if t.done }} {{ t.priority }}">{{ t.title }}</div>
+                {% endfor %}
+              </td>
+            {% endfor %}
+          </tr>
+        {% endfor %}
+      </table>
+    </section>
+  </div>
+
+  <div class="cols">
+    <section class="panel">
       <h2>My Tasks</h2>
 
       <form action="/add" method="post" class="row">
