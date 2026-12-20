@@ -34,7 +34,11 @@
         {% for task in tasks %}
           <li>
             <span class="{{ 'done' if task.done }}">{{ task.title }}</span>
+            {% if task.done %}
+            <form action="/undo/{{ task.id }}" method="post"><button>Undo</button></form>
+            {% else %}
             <form action="/done/{{ task.id }}" method="post"><button class="green">Done</button></form>
+            {% endif %}
             <form action="/delete/{{ task.id }}" method="post"><button class="red">Delete</button></form>
           </li>
         {% else %}
