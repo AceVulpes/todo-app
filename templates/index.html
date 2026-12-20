@@ -52,6 +52,22 @@
         {% endfor %}
       </table>
     </section>
+    <aside class="panel side">
+      <h2>Upcoming</h2>
+      {% for day, items in upcoming %}
+        <h3 class="{{ 'late' if day < cal.today }}">{{ day.strftime("%A, %d %B %Y") }}{% if day < cal.today %} (overdue){% endif %}</h3>
+        <ul class="timeline">
+          {% for t in items %}
+            <li>
+              <span>{{ t.title }}</span>
+              {% if t.priority %}<small class="tag {{ t.priority }}">{{ t.priority }}</small>{% endif %}
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p class="empty">Nothing due.</p>
+      {% endfor %}
+    </aside>
   </div>
 
   <div class="cols">
