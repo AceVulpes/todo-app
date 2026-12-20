@@ -35,7 +35,7 @@
         <input name="q" value="{{ q }}" placeholder="Search" class="wide">
         <button>Search</button>
       </form>
-
+      <p class="filter"><a href="/">All</a><a href="/?show=active">Active</a><a href="/?show=done">Done</a></p>
       <ul>
         {% for task in tasks %}
           <li>
