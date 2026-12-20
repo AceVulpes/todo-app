@@ -57,7 +57,7 @@ There is one type of user: anyone who registers an account on the website. A use
 | FR17 | The user shall be able to log in and log out. | #28 |
 | FR18 | The system shall send users who are not logged in to the login page. | #28 |
 | FR19 | The system shall show a weekly dashboard (Sunday to Saturday) with the number of tasks due that week, done, left, high priority and overdue, and let the user go to the previous or next week. | #29 |
-| FR20 | The system shall show a timeline of upcoming tasks grouped by due date, with overdue ones marked, next to the calendar on the main page. | #30 |
+| FR20 | The system shall show a timeline of upcoming tasks grouped by due date, with overdue ones marked, next to the calendar on the main page. | #32 |
 | FR21 | The system shall show a month calendar with each task on its due date, and let the user go to the previous or next month. | #30 |
 
 ## 4. Non-Functional Requirements
