@@ -30,13 +30,17 @@ def index():
     for t in tasks:
         if not t["done"]:
             left += 1
+    total = len(tasks)
+    percent = 0
+    if total > 0:
+        percent = (total - left) * 100 // total
     if q:
         found = []
         for t in tasks:
             if q.lower() in t["title"].lower():
                 found.append(t)
         tasks = found
-    return render_template("index.html", tasks=tasks, q=q, left=left)
+    return render_template("index.html", tasks=tasks, q=q, left=left, percent=percent)
 
 @app.route("/add", methods=["POST"])
 def add():
