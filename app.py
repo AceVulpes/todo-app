@@ -22,7 +22,17 @@ def save_tasks(tasks):
 
 @app.route("/")
 def index():
-    return render_template("index.html", tasks=load_tasks())
+    q = request.args.get("q", "").strip()
+    tasks = load_tasks()
+    for i in range(len(tasks)):
+        tasks[i]["id"] = i
+    if q:
+        found = []
+        for t in tasks:
+            if q.lower() in t["title"].lower():
+                found.append(t)
+        tasks = found
+    return render_template("index.html", tasks=tasks, q=q)
 
 @app.route("/add", methods=["POST"])
 def add():
