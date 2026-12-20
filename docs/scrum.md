@@ -18,7 +18,7 @@ The backlog is on our GitHub project board (Todo / In Progress / Done).
 - Bug found later: empty tasks could be added (#10), fixed by Aly.
 - Blockers: merge conflicts in app.py, fixed by pulling main first.
 
-### Meeting 2 - Dec 20 (Phase 2)
+### Meeting 2 - Dec 6 (Phase 2)
 - Phase 2 split, every feature on its own branch and reviewed before merge:
   - Kareem T.: search, tasks left, deploy, SRS, upcoming list, scrum notes
   - Kareem E.: edit task, priority, login page
