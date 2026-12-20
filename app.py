@@ -120,6 +120,7 @@ def add():
             "title": title,
             "done": False,
             "priority": request.form.get("priority", "low"),
+            "due": request.form.get("due", ""),
         })        
         save_tasks(tasks)
     return redirect("/")
