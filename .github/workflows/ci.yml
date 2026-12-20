@@ -17,4 +17,11 @@ jobs:
     if: github.ref == 'refs/heads/main' && github.event_name == 'push'
     runs-on: ubuntu-latest
     steps:
-      - run: curl -fsS "${{ secrets.RENDER_DEPLOY_HOOK }}"
+      - run: |
+          if [ -z "$HOOK" ]; then
+            echo "RENDER_DEPLOY_HOOK not set yet, skipping deploy"
+            exit 0
+          fi
+          curl -fsS "$HOOK"
+        env:
+          HOOK: ${{ secrets.RENDER_DEPLOY_HOOK }}
