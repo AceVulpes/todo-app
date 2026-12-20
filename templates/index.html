@@ -14,7 +14,19 @@
 </header>
 
 <main class="page">
-  <p class="left">{{ left }} tasks left</p>
+  <div class="week">
+    <a href="/?week={{ prev_week }}">&larr;</a>
+    <b>Week of {{ start.strftime("%d %b") }} - {{ end.strftime("%d %b %Y") }}</b>
+    <a href="/?week={{ next_week }}">&rarr;</a>
+    <a href="/" class="small">This week</a>
+  </div>
+  <div class="stats">
+    <div class="blue"><b>{{ w_total }}</b>Due this week</div>
+    <div class="green"><b>{{ w_done }}</b>Done</div>
+    <div class="teal"><b>{{ w_total - w_done }}</b>Left</div>
+    <div class="orange"><b>{{ w_high }}</b>High priority</div>
+    <div class="red"><b>{{ w_late }}</b>Overdue</div>
+  </div>
   <div class="bar"><div style="width: {{ percent }}%"></div></div>
 
   <div class="cols">
@@ -23,7 +35,7 @@
 
       <form action="/add" method="post" class="row">
         <input name="title" placeholder="New task" class="wide">
-                <select name="priority">
+        <select name="priority">
           <option>low</option>
           <option>medium</option>
           <option>high</option>
@@ -41,14 +53,14 @@
         {% for task in tasks %}
           <li>
             <span class="{{ 'done' if task.done }}">{{ task.title }}</span>
-                        {% if task.priority %}<small class="tag {{ task.priority }}">{{ task.priority }}</small>{% endif %}
-                        {% if task.due %}<small class="tag">due {{ task.due }}</small>{% endif %}
+            {% if task.priority %}<small class="tag {{ task.priority }}">{{ task.priority }}</small>{% endif %}
+            {% if task.due %}<small class="tag">due {{ task.due }}</small>{% endif %}
             {% if task.done %}
             <form action="/undo/{{ task.id }}" method="post"><button>Undo</button></form>
             {% else %}
             <form action="/done/{{ task.id }}" method="post"><button class="green">Done</button></form>
             {% endif %}
-                        <details class="edit">
+            <details class="edit">
               <summary>Edit</summary>
               <form action="/edit/{{ task.id }}" method="post"><input name="title" value="{{ task.title }}"><button>Save</button></form>
             </details>

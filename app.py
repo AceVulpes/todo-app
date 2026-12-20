@@ -1,4 +1,5 @@
 import json
+from datetime import date, timedelta
 import os
 
 from flask import Flask, redirect, render_template, request, session
@@ -86,14 +87,42 @@ def index():
     tasks = load_tasks()
     for i in range(len(tasks)):
         tasks[i]["id"] = i
-    left = 0
+
+    # the week starts on Sunday
+    today = date.today()
+    week = request.args.get("week")
+    if week:
+        start = date.fromisoformat(week)
+    else:
+        start = today
+        while start.weekday() != 6:  # 6 = Sunday
+            start = start - timedelta(days=1)
+    end = start + timedelta(days=6)
+
+    # count the tasks that are due this week
+    w_total = 0
+    w_done = 0
+    w_high = 0
+    w_late = 0
     for t in tasks:
-        if not t["done"]:
-            left += 1
-    total = len(tasks)
+        if not t.get("due"):
+            continue
+        day = date.fromisoformat(t["due"])
+        if day < start or day > end:
+            continue
+        w_total += 1
+        if t["done"]:
+            w_done += 1
+        else:
+            if t.get("priority") == "high":
+                w_high += 1
+            if day < today:
+                w_late += 1
+
     percent = 0
-    if total > 0:
-        percent = (total - left) * 100 // total
+    if w_total > 0:
+        percent = w_done * 100 // w_total
+
     show = request.args.get("show", "all")
     if show != "all":
         shown = []
@@ -109,7 +138,10 @@ def index():
             if q.lower() in t["title"].lower():
                 found.append(t)
         tasks = found
-    return render_template("index.html", tasks=tasks, q=q, left=left, percent=percent)
+    return render_template("index.html", tasks=tasks, q=q, percent=percent,
+                           start=start, end=end, w_total=w_total, w_done=w_done,
+                           w_high=w_high, w_late=w_late,
+                           prev_week=start - timedelta(days=7), next_week=start + timedelta(days=7))
 
 @app.route("/add", methods=["POST"])
 def add():
@@ -121,7 +153,7 @@ def add():
             "done": False,
             "priority": request.form.get("priority", "low"),
             "due": request.form.get("due", ""),
-        })        
+        })
         save_tasks(tasks)
     return redirect("/")
 
