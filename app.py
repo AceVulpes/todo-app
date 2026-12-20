@@ -94,6 +94,15 @@ def index():
     percent = 0
     if total > 0:
         percent = (total - left) * 100 // total
+    show = request.args.get("show", "all")
+    if show != "all":
+        shown = []
+        for t in tasks:
+            if show == "done" and t["done"]:
+                shown.append(t)
+            if show == "active" and not t["done"]:
+                shown.append(t)
+        tasks = shown
     if q:
         found = []
         for t in tasks:
