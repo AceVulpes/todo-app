@@ -45,6 +45,10 @@
             {% else %}
             <form action="/done/{{ task.id }}" method="post"><button class="green">Done</button></form>
             {% endif %}
+                        <details class="edit">
+              <summary>Edit</summary>
+              <form action="/edit/{{ task.id }}" method="post"><input name="title" value="{{ task.title }}"><button>Save</button></form>
+            </details>
             <form action="/delete/{{ task.id }}" method="post"><button class="red">Delete</button></form>
           </li>
         {% else %}

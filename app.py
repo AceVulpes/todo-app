@@ -85,5 +85,14 @@ def undo(i):
     save_tasks(tasks)
     return redirect("/")
 
+@app.route("/edit/<int:i>", methods=["POST"])
+def edit(i):
+    title = request.form["title"].strip()
+    if title:
+        tasks = load_tasks()
+        tasks[i]["title"] = title
+        save_tasks(tasks)
+    return redirect("/")
+
 if __name__ == "__main__":
     app.run(debug=True)
