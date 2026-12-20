@@ -74,5 +74,12 @@ def clear():
     save_tasks(tasks)
     return redirect("/")
 
+@app.route("/undo/<int:i>", methods=["POST"])
+def undo(i):
+    tasks = load_tasks()
+    tasks[i]["done"] = False
+    save_tasks(tasks)
+    return redirect("/")
+
 if __name__ == "__main__":
     app.run(debug=True)
