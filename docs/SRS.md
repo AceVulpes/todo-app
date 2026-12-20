@@ -31,8 +31,8 @@ There is one type of user: anyone who registers an account on the website. A use
 
 ### 2.3 Operating environment
 - Any modern browser (Chrome, Firefox, Edge)
-- Server: Python 3.12, Flask, gunicorn
-- Hosting: Render
+- Server: Python 3.13, Flask
+- Hosting: PythonAnywhere (https://kareemtarek.pythonanywhere.com)
 
 ## 3. Functional Requirements
 
@@ -66,7 +66,7 @@ There is one type of user: anyone who registers an account on the website. A use
 |---|---|
 | NFR1 | Usability: a new user should be able to add a task without any help. |
 | NFR2 | Performance: pages should load in under 1 second for a normal list (under 100 tasks). |
-| NFR3 | Availability: the app should be reachable online through the Render link. |
+| NFR3 | Availability: the app should be reachable online through the PythonAnywhere link. |
 | NFR4 | Maintainability: every feature has at least one automated test, and all tests run on every push and pull request. |
 | NFR5 | Portability: the app works on Windows, Mac and Linux, in any modern browser. |
 | NFR6 | Security: passwords are stored hashed, never as plain text. |
