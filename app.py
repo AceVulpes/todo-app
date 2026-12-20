@@ -119,6 +119,20 @@ def calendar_data(month):
     }
 
 
+def upcoming_tasks():
+    # unfinished tasks grouped by due date, only the next 6 dates
+    by_day = {}
+    for t in load_tasks():
+        if t.get("due") and not t["done"]:
+            if t["due"] not in by_day:
+                by_day[t["due"]] = []
+            by_day[t["due"]].append(t)
+    upcoming = []
+    for day in sorted(by_day):
+        upcoming.append([date.fromisoformat(day), by_day[day]])
+    return upcoming[:6]
+
+
 @app.route("/")
 def index():
     q = request.args.get("q", "").strip()
@@ -180,7 +194,8 @@ def index():
                            start=start, end=end, w_total=w_total, w_done=w_done,
                            w_high=w_high, w_late=w_late,
                            prev_week=start - timedelta(days=7), next_week=start + timedelta(days=7),
-                           cal=calendar_data(request.args.get("month")))
+                           cal=calendar_data(request.args.get("month")),
+                           upcoming=upcoming_tasks())
 
 @app.route("/add", methods=["POST"])
 def add():
