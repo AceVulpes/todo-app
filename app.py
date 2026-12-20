@@ -47,7 +47,11 @@ def add():
     title = request.form["title"].strip()
     if title:
         tasks = load_tasks()
-        tasks.append({"title": title, "done": False})
+        tasks.append({
+            "title": title,
+            "done": False,
+            "priority": request.form.get("priority", "low"),
+        })        
         save_tasks(tasks)
     return redirect("/")
 
