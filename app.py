@@ -65,5 +65,14 @@ def done(i):
     save_tasks(tasks)
     return redirect("/")
 
+@app.route("/clear", methods=["POST"])
+def clear():
+    tasks = []
+    for t in load_tasks():
+        if not t["done"]:
+            tasks.append(t)
+    save_tasks(tasks)
+    return redirect("/")
+
 if __name__ == "__main__":
     app.run(debug=True)
