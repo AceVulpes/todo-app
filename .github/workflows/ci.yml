@@ -18,10 +18,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: |
-          if [ -z "$HOOK" ]; then
-            echo "RENDER_DEPLOY_HOOK not set yet, skipping deploy"
+          if [ -z "$TOKEN" ]; then
+            echo "PA_API_TOKEN not set yet, skipping deploy"
             exit 0
           fi
-          curl -fsS "$HOOK"
+          curl -fsS -X POST -H "Authorization: Token $TOKEN" \
+            https://www.pythonanywhere.com/api/v0/user/KareemTarek/webapps/KareemTarek.pythonanywhere.com/reload/
         env:
-          HOOK: ${{ secrets.RENDER_DEPLOY_HOOK }}
+          TOKEN: ${{ secrets.PA_API_TOKEN }}
