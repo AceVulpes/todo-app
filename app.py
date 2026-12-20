@@ -1,5 +1,6 @@
 import json
 from datetime import date, timedelta
+from calendar import Calendar
 import os
 
 from flask import Flask, redirect, render_template, request, session
@@ -81,6 +82,43 @@ def logout():
     session.clear()
     return redirect("/login")
 
+def calendar_data(month):
+    # month looks like "2026-12", if it's empty use this month
+    today = date.today()
+    if month:
+        year = int(month[:4])
+        mon = int(month[5:])
+    else:
+        year = today.year
+        mon = today.month
+
+    if mon == 1:
+        prev_month = date(year - 1, 12, 1)
+    else:
+        prev_month = date(year, mon - 1, 1)
+    if mon == 12:
+        next_month = date(year + 1, 1, 1)
+    else:
+        next_month = date(year, mon + 1, 1)
+
+    # put every task under its due date, like {"2026-12-25": [task, task]}
+    by_day = {}
+    for t in load_tasks():
+        if t.get("due"):
+            if t["due"] not in by_day:
+                by_day[t["due"]] = []
+            by_day[t["due"]].append(t)
+
+    return {
+        "weeks": Calendar(6).monthdatescalendar(year, mon),  # 6 = weeks start on Sunday
+        "first": date(year, mon, 1),
+        "today": today,
+        "prev_month": prev_month,
+        "next_month": next_month,
+        "by_day": by_day,
+    }
+
+
 @app.route("/")
 def index():
     q = request.args.get("q", "").strip()
@@ -141,7 +179,8 @@ def index():
     return render_template("index.html", tasks=tasks, q=q, percent=percent,
                            start=start, end=end, w_total=w_total, w_done=w_done,
                            w_high=w_high, w_late=w_late,
-                           prev_week=start - timedelta(days=7), next_week=start + timedelta(days=7))
+                           prev_week=start - timedelta(days=7), next_week=start + timedelta(days=7),
+                           cal=calendar_data(request.args.get("month")))
 
 @app.route("/add", methods=["POST"])
 def add():
