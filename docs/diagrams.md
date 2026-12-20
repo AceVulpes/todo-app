@@ -172,10 +172,11 @@ flowchart LR
     dev[Developer] -- push / PR --> gh[GitHub repo]
     gh --> ci[GitHub Actions: run tests]
     ci -- tests pass on main --> server
-    subgraph server[Render server]
-        gunicorn[gunicorn] --> flask[Flask app]
+    subgraph server[PythonAnywhere]
+        wsgi[WSGI file: git pull] --> flask[Flask app]
         flask --> json[(tasks.json)]
         flask --> users[(users.json)]
     end
-    browser[User's browser] -- HTTP --> gunicorn
+    server -- git pull --> gh
+    browser[User's browser] -- HTTPS --> flask
 ```
