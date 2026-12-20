@@ -22,6 +22,11 @@
 
       <form action="/add" method="post" class="row">
         <input name="title" placeholder="New task" class="wide">
+                <select name="priority">
+          <option>low</option>
+          <option>medium</option>
+          <option>high</option>
+        </select>
         <button>Add</button>
       </form>
 
@@ -34,6 +39,7 @@
         {% for task in tasks %}
           <li>
             <span class="{{ 'done' if task.done }}">{{ task.title }}</span>
+                        {% if task.priority %}<small class="tag {{ task.priority }}">{{ task.priority }}</small>{% endif %}
             {% if task.done %}
             <form action="/undo/{{ task.id }}" method="post"><button>Undo</button></form>
             {% else %}
