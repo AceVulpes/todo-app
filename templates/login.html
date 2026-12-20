@@ -1,0 +1,31 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page }} - TaskBoard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="auth">
+  <div class="brand">Task<span>Board</span></div>
+  <div class="panel">
+    <h2>{{ page }}</h2>
+    {% if error %}<p class="error">{{ error }}</p>{% endif %}
+
+    <form method="post" class="stack">
+      <input name="username" placeholder="Username" required>
+      <input name="password" type="password" placeholder="Password" required>
+      <button>{{ page }}</button>
+    </form>
+
+    {% if page == "Login" %}
+      <p>No account? <a href="/register">Register</a></p>
+    {% else %}
+      <p>Have an account? <a href="/login">Login</a></p>
+    {% endif %}
+  </div>
+</div>
+</body>
+</html>

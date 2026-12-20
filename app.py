@@ -1,11 +1,13 @@
 import json
 import os
 
-from flask import Flask, redirect, render_template, request
+from flask import Flask, redirect, render_template, request, session
+from werkzeug.security import check_password_hash, generate_password_hash
 
 app = Flask(__name__)
 app.config["TASKS_FILE"] = "tasks.json"
-
+app.config["USERS_FILE"] = "users.json"
+app.secret_key = os.environ.get("SECRET_KEY", "dev")
 
 def load_tasks():
     path = app.config["TASKS_FILE"]
@@ -19,6 +21,64 @@ def save_tasks(tasks):
     with open(app.config["TASKS_FILE"], "w") as f:
         json.dump(tasks, f, indent=2)
 
+
+def load_users():
+    path = app.config["USERS_FILE"]
+    if not os.path.exists(path):
+        return {}
+    with open(path) as f:
+        return json.load(f)
+
+
+def save_users(users):
+    with open(app.config["USERS_FILE"], "w") as f:
+        json.dump(users, f, indent=2)
+
+
+@app.before_request
+def need_login():
+    if request.endpoint in ["login", "register", "static"]:
+        return
+    if "user" not in session:
+        return redirect("/login")
+
+
+@app.route("/login", methods=["GET", "POST"])
+def login():
+    error = ""
+    if request.method == "POST":
+        username = request.form["username"].strip()
+        users = load_users()
+        if username in users and check_password_hash(users[username], request.form["password"]):
+            session["user"] = username
+            return redirect("/")
+        error = "Wrong username or password"
+    return render_template("login.html", page="Login", error=error)
+
+
+@app.route("/register", methods=["GET", "POST"])
+def register():
+    error = ""
+    if request.method == "POST":
+        username = request.form["username"].strip()
+        password = request.form["password"]
+        users = load_users()
+        if not username or len(password) < 4:
+            error = "Username can't be empty and password needs at least 4 characters"
+        elif username in users:
+            error = "Username already taken"
+        else:
+            users[username] = generate_password_hash(password)
+            save_users(users)
+            session["user"] = username
+            return redirect("/")
+    return render_template("login.html", page="Register", error=error)
+
+
+@app.route("/logout")
+def logout():
+    session.clear()
+    return redirect("/login")
 
 @app.route("/")
 def index():
