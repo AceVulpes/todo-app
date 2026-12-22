@@ -11,18 +11,23 @@ app.config["TASKS_FILE"] = "tasks.json"
 app.config["USERS_FILE"] = "users.json"
 app.secret_key = os.environ.get("SECRET_KEY", "dev")
 
-def load_tasks():
+def load_all():
     path = app.config["TASKS_FILE"]
     if not os.path.exists(path):
-        return []
+        return {}
     with open(path) as f:
         return json.load(f)
 
 
-def save_tasks(tasks):
-    with open(app.config["TASKS_FILE"], "w") as f:
-        json.dump(tasks, f, indent=2)
+def load_tasks():
+    return load_all().get(session["user"], [])
 
+
+def save_tasks(tasks):
+    everyone = load_all()
+    everyone[session["user"]] = tasks
+    with open(app.config["TASKS_FILE"], "w") as f:
+        json.dump(everyone, f, indent=2)
 
 def load_users():
     path = app.config["USERS_FILE"]

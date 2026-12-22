@@ -1,7 +1,6 @@
 import pytest
 
-from app import app
-
+from app import app, session
 
 @pytest.fixture
 def guest(tmp_path):
@@ -13,6 +12,7 @@ def guest(tmp_path):
 
 @pytest.fixture
 def client(guest):
-    # same thing but logged in
     guest.post("/register", data={"username": "test", "password": "test"})
-    return guest
+    with app.test_request_context():
+        session["user"] = "test"
+        yield guest
