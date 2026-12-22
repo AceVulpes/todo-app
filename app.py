@@ -200,13 +200,18 @@ def index():
 @app.route("/add", methods=["POST"])
 def add():
     title = request.form["title"].strip()
+    due = request.form.get("due", "")
+    try:
+        date.fromisoformat(due)
+    except ValueError:
+        due = ""  # empty or not a real date
     if title:
         tasks = load_tasks()
         tasks.append({
             "title": title,
             "done": False,
             "priority": request.form.get("priority", "low"),
-            "due": request.form.get("due", ""),
+            "due": due,
         })
         save_tasks(tasks)
     return redirect("/")
